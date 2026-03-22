@@ -1,0 +1,16 @@
+#!/bin/bash
+# Pre-commit hook for Vue3 project
+
+echo "Running pre-commit checks..."
+
+# Check for console.log
+if git diff --cached --name-only | xargs grep -l 'console.log' 2>/dev/null; then
+  echo "Warning: Found console.log statements"
+fi
+
+# Check for debuggers
+if git diff --cached --name-only | xargs grep -l 'debugger' 2>/dev/null; then
+  echo "Warning: Found debugger statements"
+fi
+
+echo "Pre-commit checks completed"
